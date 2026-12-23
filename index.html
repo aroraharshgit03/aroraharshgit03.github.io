@@ -86,11 +86,23 @@
   h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,5vw,42px);margin-top:8px}
   h2 em{font-style:italic;color:var(--gold)}
 
-  .skills{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;max-width:860px;margin:0 auto}
-  .chip{padding:10px 19px;border-radius:999px;background:rgba(255,255,255,.06);
-        border:1px solid var(--line);font-size:14px;box-shadow:0 5px 14px rgba(0,0,0,.30);transition:.25s}
-  .chip:hover{border-color:var(--gold-2);transform:translateY(-2px);background:var(--gold-soft)}
-  .chip b{color:var(--gold);font-weight:600}
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:920px;margin:0 auto}
+  .skill{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+        box-shadow:0 10px 26px rgba(0,0,0,.35);overflow:hidden;transition:.35s}
+  .skill:hover{transform:translateY(-3px);border-color:var(--gold-2)}
+  .skill.open{border-color:var(--gold-2);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 22px rgba(212,175,55,.14)}
+  .skill-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;
+        background:none;border:none;padding:18px 20px;font:inherit;color:inherit;text-align:left}
+  .skill-btn b{color:var(--gold);font-size:16px}
+  .skill-btn span{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+  .skill-icon{flex:none;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;
+        color:var(--gold);font-size:17px;transition:.35s}
+  .skill.open .skill-icon{transform:rotate(45deg);background:var(--gold-soft)}
+  .skill-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}
+  .skill.open .skill-panel{grid-template-rows:1fr}
+  .skill-inner{overflow:hidden}
+  .skill-body{padding:0 20px 18px;color:var(--muted);font-size:14px}
+  .skill-hint{text-align:center;color:var(--muted);font-size:13px;margin:-18px 0 22px;font-style:italic;font-family:var(--serif)}
 
   /* ---------- Projects ---------- */
   .projects{display:grid;gap:26px}
@@ -231,17 +243,24 @@
       <h2>Skills &amp; <em>Expertise</em></h2>
       <hr class="rule">
     </div>
+    <p class="skill-hint">Tap a skill to see how I use it</p>
     <div class="skills">
-      <span class="chip"><b>SQL</b> · MySQL</span>
-      <span class="chip"><b>Python</b> · Pandas · NumPy</span>
-      <span class="chip">Matplotlib · Seaborn</span>
-      <span class="chip">Jupyter · Google Colab</span>
-      <span class="chip"><b>Power BI</b> · DAX</span>
-      <span class="chip"><b>Advanced Excel</b> · Pivot Tables · XLOOKUP</span>
-      <span class="chip">Statistics</span>
-      <span class="chip">Machine Learning</span>
-      <span class="chip">MATLAB</span>
-      <span class="chip">Minitab</span>
+      <div class="skill"><button class="skill-btn" aria-expanded="false"><span><b>SQL</b><span>MySQL</span></span><span class="skill-icon">+</span></button>
+        <div class="skill-panel"><div class="skill-inner"><div class="skill-body">Wrote business queries across all three projects - joins, CTEs, window functions and aggregations to answer real sales, fraud and retention questions.</div></div></div></div>
+      <div class="skill"><button class="skill-btn" aria-expanded="false"><span><b>Python</b><span>Pandas · NumPy</span></span><span class="skill-icon">+</span></button>
+        <div class="skill-panel"><div class="skill-inner"><div class="skill-body">Cleaned and analysed datasets up to 1.3M rows in Jupyter and Google Colab, from data cleaning to modelling and reporting.</div></div></div></div>
+      <div class="skill"><button class="skill-btn" aria-expanded="false"><span><b>Power BI</b><span>DAX · Dashboards</span></span><span class="skill-icon">+</span></button>
+        <div class="skill-panel"><div class="skill-inner"><div class="skill-body">Designed dashboard models with DAX measures for sales pipeline and customer retention reporting.</div></div></div></div>
+      <div class="skill"><button class="skill-btn" aria-expanded="false"><span><b>Advanced Excel</b><span>Pivot Tables · XLOOKUP</span></span><span class="skill-icon">+</span></button>
+        <div class="skill-panel"><div class="skill-inner"><div class="skill-body">Built pivot-based summaries and lookup-driven workbooks for quick business reporting in every project.</div></div></div></div>
+      <div class="skill"><button class="skill-btn" aria-expanded="false"><span><b>Machine Learning</b><span>Classification models</span></span><span class="skill-icon">+</span></button>
+        <div class="skill-panel"><div class="skill-inner"><div class="skill-body">Trained a Random Forest fraud model reaching 0.81 precision and 0.95 recall on 1.3M transactions.</div></div></div></div>
+      <div class="skill"><button class="skill-btn" aria-expanded="false"><span><b>Statistics</b><span>Hypothesis testing</span></span><span class="skill-icon">+</span></button>
+        <div class="skill-panel"><div class="skill-inner"><div class="skill-body">Used statistical testing and process capability indices during my Mondelez internship to compare quality across production lines.</div></div></div></div>
+      <div class="skill"><button class="skill-btn" aria-expanded="false"><span><b>Data Visualisation</b><span>Matplotlib · Seaborn</span></span><span class="skill-icon">+</span></button>
+        <div class="skill-panel"><div class="skill-inner"><div class="skill-body">Created 20+ publication-ready charts across projects to make patterns obvious at a glance.</div></div></div></div>
+      <div class="skill"><button class="skill-btn" aria-expanded="false"><span><b>MATLAB</b><span>Process data analysis</span></span><span class="skill-icon">+</span></button>
+        <div class="skill-panel"><div class="skill-inner"><div class="skill-body">Applied MATLAB with machine learning to chemical process data during my IIChE internship.</div></div></div></div>
     </div>
   </div>
 </section>
@@ -419,6 +438,18 @@
         tab.classList.add('open');
         btn.setAttribute('aria-expanded','true');
       }
+    });
+  });
+  // Skill cards — tap to expand, one open at a time
+  document.querySelectorAll('.skill-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.skill');
+      var wasOpen = card.classList.contains('open');
+      document.querySelectorAll('.skill.open').forEach(function(t){
+        t.classList.remove('open');
+        t.querySelector('.skill-btn').setAttribute('aria-expanded','false');
+      });
+      if(!wasOpen){ card.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
     });
   });
 </script>
