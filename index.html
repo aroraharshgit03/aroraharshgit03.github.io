@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harsh Arora — Data Analyst</title>
+<meta name="description" content="Harsh Arora, Data Analyst based in New Delhi. SQL, Python, Power BI and Excel — turning data into decisions.">
+<style>
+  :root{
+    --ivory:#17181c; --cream:#23242a; --paper:#2a2b31;
+    --gold:#d9b45b; --gold-2:#d4af37; --gold-3:#8a6d2f; --gold-soft:rgba(212,175,55,.14);
+    --ink:#f5efe0; --muted:#c9c2ae; --line:rgba(212,175,55,.38);
+    --shadow:0 18px 45px rgba(0,0,0,.45);
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans); color:var(--ink); line-height:1.65;
+    background:
+      radial-gradient(900px 500px at 85% -5%, rgba(212,175,55,.22), transparent 60%),
+      radial-gradient(700px 420px at -10% 22%, rgba(212,175,55,.10), transparent 55%),
+      radial-gradient(800px 600px at 50% 110%, rgba(212,175,55,.12), transparent 60%),
+      linear-gradient(180deg,#101114 0%,#1d1e23 38%,#141519 72%,#232027 100%);
+    min-height:100vh;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* ---------- Nav ---------- */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+      background:rgba(18,19,22,.86);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:14px}
+  .brand{font-family:var(--serif);font-size:21px;letter-spacing:.4px}
+  .brand span{color:var(--gold)}
+  .nav-links{display:flex;gap:24px;font-size:13.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+  .nav-links a:hover{color:var(--gold)}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  /* ---------- Hero ---------- */
+  header{padding:56px 0 64px;text-align:center;position:relative}
+  .portrait{width:196px;margin:0 auto 30px;position:relative;animation:portraitIn 1.1s cubic-bezier(.22,1,.36,1) both}
+  .portrait::before{content:"";position:absolute;inset:-13px;border:1px solid var(--gold-2);
+        border-radius:45px;opacity:.65;pointer-events:none}
+  .portrait::after{content:"";position:absolute;inset:-24px;border:1px solid var(--gold-3);
+        border-radius:56px;opacity:.55;pointer-events:none}
+  .portrait img{width:100%;display:block;aspect-ratio:800/971;object-fit:cover;
+        border-radius:32px;border:3px solid #2b2c31;
+        box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 1px var(--gold-2),0 0 45px rgba(212,175,55,.18)}
+  @keyframes portraitIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+  @media(max-width:560px){.portrait{width:164px}}
+  @media(prefers-reduced-motion:reduce){.portrait{animation:none}}
+  .eyebrow{letter-spacing:4px;font-size:12px;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .rule{width:74px;height:2px;margin:20px auto;border:none;
+        background:linear-gradient(90deg,transparent,var(--gold-2),transparent)}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,9vw,84px);line-height:1.05;letter-spacing:.5px}
+  h1 em{font-style:italic;
+        background:linear-gradient(100deg,#a87c10,#f3e2a7 45%,var(--gold-2) 70%,#a87c10);
+        -webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{font-family:var(--serif);font-style:italic;font-size:clamp(18px,3.4vw,24px);color:var(--muted);margin-top:16px}
+  .hero-sub{max-width:640px;margin:18px auto 0;color:var(--muted);font-size:16px}
+  .avail{display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:9px 18px;
+         border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.06);
+         font-size:13.5px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .dot{width:9px;height:9px;border-radius:50%;background:#3d9970;box-shadow:0 0 0 4px rgba(61,153,112,.16)}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .btn{padding:13px 28px;border-radius:999px;font-size:14.5px;font-weight:600;letter-spacing:.4px;transition:.25s}
+  .btn-gold{color:#1a1503;background:linear-gradient(120deg,#a87c10,var(--gold-2) 55%,#b8860b);
+            box-shadow:0 12px 26px rgba(184,134,11,.32)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(184,134,11,.38)}
+  .btn-ghost{border:1px solid var(--gold-2);color:var(--gold);background:rgba(255,255,255,.04)}
+  .btn-ghost:hover{background:var(--gold-soft);transform:translateY(-2px)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:56px auto 0;max-width:920px}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:18px;
+        padding:22px 12px;box-shadow:var(--shadow)}
+  .stat b{font-family:var(--serif);font-weight:500;font-size:30px;display:block;color:var(--gold)}
+  .stat span{font-size:12.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- Sections ---------- */
+  section{padding:64px 0 8px}
+  .sec-head{text-align:center;margin-bottom:40px}
+  .sec-head .eyebrow{font-size:11px}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,5vw,42px);margin-top:8px}
+  h2 em{font-style:italic;color:var(--gold)}
+
+  .skills{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;max-width:860px;margin:0 auto}
+  .chip{padding:10px 19px;border-radius:999px;background:rgba(255,255,255,.06);
+        border:1px solid var(--line);font-size:14px;box-shadow:0 5px 14px rgba(0,0,0,.30);transition:.25s}
+  .chip:hover{border-color:var(--gold-2);transform:translateY(-2px);background:var(--gold-soft)}
+  .chip b{color:var(--gold);font-weight:600}
+
+  /* ---------- Projects ---------- */
+  .projects{display:grid;gap:26px}
+  .card{background:linear-gradient(180deg,#2a2b31,#1f2025);border:1px solid var(--line);
+        border-radius:24px;padding:34px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:.3s}
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;
+        background:linear-gradient(90deg,var(--gold-3),var(--gold-2),#a87c10,var(--gold-3))}
+  .card:hover{transform:translateY(-4px);box-shadow:0 26px 55px rgba(0,0,0,.55)}
+  .card-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .card h3{font-family:var(--serif);font-weight:500;font-size:clamp(22px,3.6vw,29px);line-height:1.25}
+  .num{font-family:var(--serif);font-style:italic;color:var(--gold-2);font-size:20px}
+  .tools{font-size:12.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);margin-top:8px;font-weight:600}
+  .card p{color:var(--muted);margin-top:14px;max-width:760px}
+  .metrics{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+  .metric{background:var(--gold-soft);border:1px solid var(--line);border-radius:14px;padding:12px 17px;text-align:center}
+  .metric b{font-family:var(--serif);font-size:20px;font-weight:500;color:var(--gold);display:block;line-height:1.2}
+  .metric span{font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+  .card-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:600;
+             font-size:14.5px;color:var(--gold);border-bottom:1px solid var(--gold-2);padding-bottom:2px}
+  .card-link:hover{color:#f3e2a7}
+  .card-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}
+  @media(max-width:820px){.card-grid{grid-template-columns:1fr}}
+  .shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);
+        box-shadow:0 16px 38px rgba(0,0,0,.50);max-height:420px}
+  .shot img{width:100%;display:block;object-fit:cover;object-position:top}
+  .shot-cap{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;font-style:italic;font-family:var(--serif)}
+
+
+  /* ---------- Project tabs ---------- */
+  .tabs{display:grid;gap:18px;max-width:920px;margin:0 auto}
+  .tab{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#2a2b31,#1e1f24);box-shadow:0 10px 30px rgba(0,0,0,.40);transition:box-shadow .45s ease,transform .45s ease,border-color .45s ease}
+  .tab:hover{transform:translateY(-2px);border-color:var(--gold-2);box-shadow:0 18px 42px rgba(0,0,0,.55),0 0 24px rgba(212,175,55,.12)}
+  .tab.open{box-shadow:0 26px 58px rgba(0,0,0,.60),0 0 30px rgba(212,175,55,.14);border-color:var(--gold-2)}
+  .tab-btn{width:100%;display:flex;align-items:center;gap:18px;text-align:left;cursor:pointer;background:none;border:none;padding:26px 30px;font:inherit;color:inherit;position:relative}
+  .tab-btn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-3),transparent);opacity:0;transition:opacity .4s}
+  .tab.open .tab-btn::after{opacity:1}
+  .tab-btn:focus-visible{outline:3px solid var(--gold-2);outline-offset:-3px;border-radius:22px}
+  .tab-num{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px;white-space:nowrap}
+  .tab-title{font-family:var(--serif);font-size:clamp(20px,3.4vw,27px);line-height:1.25;flex:1}
+  .tab-tools{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-top:6px}
+  .tab-icon{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold-2);color:var(--gold);display:grid;place-items:center;font-size:20px;line-height:1;background:var(--gold-soft);transition:transform .55s cubic-bezier(.22,1,.36,1),background .3s,color .3s}
+  .tab.open .tab-icon{transform:rotate(45deg);background:linear-gradient(135deg,var(--gold-2),#a87c10);color:#1a1503}
+  .tab-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.22,1,.36,1)}
+  .tab.open .tab-panel{grid-template-rows:1fr}
+  .tab-inner{overflow:hidden;min-height:0}
+  .tab-body{padding:6px 30px 32px;opacity:0;transform:translateY(18px) scale(.995);transition:opacity .55s ease .12s,transform .55s cubic-bezier(.22,1,.36,1) .12s}
+  .tab.open .tab-body{opacity:1;transform:none}
+  .tab-body p{color:var(--muted);max-width:760px}
+  .tab .metrics .metric{opacity:0;transform:translateY(12px)}
+  .tab.open .metrics .metric{animation:rise .55s cubic-bezier(.22,1,.36,1) forwards}
+  .tab.open .metrics .metric:nth-child(2){animation-delay:.10s}
+  .tab.open .metrics .metric:nth-child(3){animation-delay:.18s}
+  .tab.open .metrics .metric:nth-child(4){animation-delay:.26s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .tab-hint{text-align:center;color:var(--muted);font-family:var(--serif);font-style:italic;margin:-18px 0 30px}
+  @media(max-width:560px){.tab-btn{padding:20px;gap:12px}.tab-body{padding:4px 20px 26px}.tab-num{display:none}}
+  @media(prefers-reduced-motion:reduce){.tab-panel,.tab-body,.tab-icon{transition:none}.tab .metrics .metric{opacity:1;transform:none;animation:none}}
+
+  /* ---------- Timeline ---------- */
+  .timeline{max-width:820px;margin:0 auto;position:relative;padding-left:30px}
+  .timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;
+        background:linear-gradient(180deg,var(--gold-3),var(--gold-2),var(--gold-3))}
+  .item{position:relative;padding:0 0 34px}
+  .item::before{content:"";position:absolute;left:-30px;top:7px;width:12px;height:12px;border-radius:50%;
+        background:linear-gradient(135deg,var(--gold-2),#a87c10);box-shadow:0 0 0 5px var(--gold-soft)}
+  .item h3{font-family:var(--serif);font-weight:500;font-size:22px}
+  .item .where{color:var(--gold);font-size:13px;letter-spacing:1.2px;text-transform:uppercase;font-weight:600;margin-top:3px}
+  .item p{color:var(--muted);margin-top:9px;max-width:700px}
+
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:920px;margin:0 auto}
+  @media(max-width:720px){.edu{grid-template-columns:1fr}}
+  .edu-card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:20px;
+            padding:28px;box-shadow:var(--shadow)}
+  .edu-card h3{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.35}
+  .edu-card .where{color:var(--gold);font-size:13px;letter-spacing:1px;text-transform:uppercase;font-weight:600;margin-top:7px}
+  .edu-card p{color:var(--muted);font-size:14.5px;margin-top:10px}
+
+  /* ---------- Contact / footer ---------- */
+  .contact{text-align:center;padding:70px 0 30px}
+  .contact-card{max-width:760px;margin:0 auto;padding:52px 30px;border-radius:28px;
+        background:linear-gradient(160deg,#2a2b31,#1b1c20);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .contact-card h2{margin-bottom:12px}
+  .contact-card p{color:var(--muted);max-width:520px;margin:0 auto}
+  .socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  footer{text-align:center;padding:34px 0 44px;color:var(--muted);font-size:13px}
+  footer .brand{font-size:17px}
+
+  /* ---------- Reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">Harsh <span>Arora</span></a>
+    <div class="nav-links">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <figure class="portrait"><img src="assets/harsh-photo.jpg" alt="Portrait of Harsh Arora"></figure>
+    <div class="eyebrow">Data Analyst · New Delhi</div>
+    <hr class="rule">
+    <h1>Harsh <em>Arora</em></h1>
+    <p class="tagline">Turning data into decisions.</p>
+    <p class="hero-sub">I analyse sales pipelines, financial risk and customer behaviour with
+      SQL, Python, Power BI and Excel — building end-to-end projects that move from raw data
+      to clear, business-ready insight.</p>
+    <div><span class="avail"><span class="dot"></span>Available for full-time roles · Join immediately</span></div>
+    <div class="cta">
+      <a class="btn btn-gold" href="#projects">View My Projects</a>
+      <a class="btn btn-ghost" href="mailto:harsh.arora1099@gmail.com?subject=Resume%20Request%20—%20Harsh%20Arora">Request Resume</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>1.3M+</b><span>Transactions analysed</span></div>
+      <div class="stat"><b>96,470</b><span>Orders studied</span></div>
+      <div class="stat"><b>$10.0M</b><span>Revenue tracked</span></div>
+      <div class="stat"><b>3</b><span>End-to-end projects</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="eyebrow">Toolkit</div>
+      <h2>Skills &amp; <em>Expertise</em></h2>
+      <hr class="rule">
+    </div>
+    <div class="skills">
+      <span class="chip"><b>SQL</b> · MySQL</span>
+      <span class="chip"><b>Python</b> · Pandas · NumPy</span>
+      <span class="chip">Matplotlib · Seaborn</span>
+      <span class="chip">Jupyter · Google Colab</span>
+      <span class="chip"><b>Power BI</b> · DAX</span>
+      <span class="chip"><b>Advanced Excel</b> · Pivot Tables · XLOOKUP</span>
+      <span class="chip">Statistics</span>
+      <span class="chip">Machine Learning</span>
+      <span class="chip">MATLAB</span>
+      <span class="chip">Minitab</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Selected Work</div>
+      <h2>Featured <em>Projects</em></h2>
+      <hr class="rule">
+    </div>
+
+    <p class="tab-hint reveal">Tap a project to explore it</p>
+    <div class="tabs">
+      <div class="tab reveal">
+        <button class="tab-btn" aria-expanded="false" aria-controls="panel-crm" id="tab-crm">
+          <span class="tab-num">No. 01</span>
+          <span class="tab-title">CRM Sales Pipeline &amp; Performance Analytics
+            <span class="tab-tools">Excel · MySQL · Python · Power BI</span></span>
+          <span class="tab-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="tab-panel" id="panel-crm" role="region" aria-labelledby="tab-crm"><div class="tab-inner"><div class="tab-body">
+          <p>An end-to-end analysis of a B2B sales pipeline — from data cleaning and SQL
+            modelling to product, region and sales-agent performance — identifying what
+            drives wins, where revenue concentrates, and where the open pipeline needs attention.</p>
+          <div class="metrics">
+            <div class="metric"><b>8,800</b><span>Opportunities</span></div>
+            <div class="metric"><b>63.15%</b><span>Win rate</span></div>
+            <div class="metric"><b>$10.0M</b><span>Booked revenue</span></div>
+          </div>
+          <a class="card-link" href="https://github.com/aroraharshgit03/crm-sales-pipeline-analytics" target="_blank" rel="noopener">View on GitHub →</a>
+        </div></div></div>
+      </div>
+
+      <div class="tab reveal">
+        <button class="tab-btn" aria-expanded="false" aria-controls="panel-fraud" id="tab-fraud">
+          <span class="tab-num">No. 02</span>
+          <span class="tab-title">Credit Card Fraud &amp; Risk Analytics
+            <span class="tab-tools">Excel · MySQL · Python · Power BI</span></span>
+          <span class="tab-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="tab-panel" id="panel-fraud" role="region" aria-labelledby="tab-fraud"><div class="tab-inner"><div class="tab-body">
+          <div class="card-grid">
+            <div>
+              <p>A financial-crime analytics project examining fraud patterns by category,
+                amount and time of day, with a machine-learning model and an interactive
+                risk dashboard for reviewing transactions at different alert thresholds.</p>
+              <div class="metrics">
+                <div class="metric"><b>1,296,675</b><span>Transactions</span></div>
+                <div class="metric"><b>7,506</b><span>Fraud · 0.58%</span></div>
+                <div class="metric"><b>$3.99M</b><span>Fraud amount</span></div>
+                <div class="metric"><b>0.81 / 0.95</b><span>Precision / Recall</span></div>
+              </div>
+              <a class="card-link" href="https://github.com/aroraharshgit03/credit-card-fraud-risk-analytics" target="_blank" rel="noopener">View on GitHub →</a>
+            </div>
+            <figure>
+              <div class="shot"><img src="assets/fraud-dashboard.png" alt="Credit Card Fraud &amp; Risk Analytics dashboard"></div>
+              <figcaption class="shot-cap">Fraud risk dashboard — KPIs, patterns &amp; model thresholds</figcaption>
+            </figure>
+          </div>
+        </div></div></div>
+      </div>
+
+      <div class="tab reveal">
+        <button class="tab-btn" aria-expanded="false" aria-controls="panel-rfm" id="tab-rfm">
+          <span class="tab-num">No. 03</span>
+          <span class="tab-title">E-Commerce Customer Retention &amp; RFM Segmentation
+            <span class="tab-tools">SQL · Python · Excel · Power BI</span></span>
+          <span class="tab-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="tab-panel" id="panel-rfm" role="region" aria-labelledby="tab-rfm"><div class="tab-inner"><div class="tab-body">
+          <p>A customer-retention study segmenting buyers by Recency, Frequency and Monetary
+            value, quantifying one-time purchasing and showing how delivery experience
+            shapes whether customers ever come back.</p>
+          <div class="metrics">
+            <div class="metric"><b>96,470</b><span>Orders</span></div>
+            <div class="metric"><b>93,350</b><span>Customers</span></div>
+            <div class="metric"><b>97%</b><span>One-time buyers</span></div>
+          </div>
+          <a class="card-link" href="https://github.com/aroraharshgit03/ecommerce-customer-retention-rfm-analysis" target="_blank" rel="noopener">View on GitHub →</a>
+        </div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Journey</div>
+      <h2>Experience</h2>
+      <hr class="rule">
+    </div>
+    <div class="timeline">
+      <div class="item reveal">
+        <h3>Production &amp; Quality Operations Intern</h3>
+        <div class="where">Mondelez India Foods · Bhiwadi</div>
+        <p>Worked across the Oreo and Lotus Biscoff lines on in-process quality assurance
+          (IPQA), process capability indices and bottleneck analysis — an operations
+          grounding that shapes how I read process and performance data today.</p>
+      </div>
+      <div class="item reveal">
+        <h3>AI/ML in Chemical Engineering Intern</h3>
+        <div class="where">IIChE · New Delhi</div>
+        <p>Applied MATLAB and machine learning to chemical process data, connecting
+          engineering fundamentals with modern analytical methods.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Foundation</div>
+      <h2>Education</h2>
+      <hr class="rule">
+    </div>
+    <div class="edu">
+      <div class="edu-card reveal">
+        <h3>B.Tech, Chemical Engineering</h3>
+        <div class="where">Raja Balwant Singh Engineering Technical Campus, Agra · 2023–2027</div>
+        <p>Minor in AI &amp; Machine Learning · CGPA 7.4/10</p>
+      </div>
+      <div class="edu-card reveal">
+        <h3>Postgraduate Certification in Data Science &amp; Analytics with Gen AI</h3>
+        <div class="where">Imarticus Learning · Completing</div>
+        <p>Advanced training in data science, analytics and generative AI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <div class="contact-card">
+      <div class="eyebrow">Get in Touch</div>
+      <h2>Let's build something <em>with data</em></h2>
+      <hr class="rule">
+      <p>Open to full-time Data Analyst roles,
+        available to join immediately.</p>
+      <div class="socials">
+        <a class="btn btn-gold" href="mailto:harsh.arora1099@gmail.com">harsh.arora1099@gmail.com</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/harsh-arora-780162329" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/aroraharshgit03" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">Harsh <span style="color:var(--gold)">Arora</span></div>
+  <p style="margin-top:6px">Data Analyst · New Delhi · Turning data into decisions</p>
+</footer>
+
+<script>
+  // Gentle reveal-on-scroll
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // Project tabs — all closed initially, one open at a time
+  document.querySelectorAll('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var tab = btn.closest('.tab');
+      var wasOpen = tab.classList.contains('open');
+      document.querySelectorAll('.tab.open').forEach(function(t){
+        t.classList.remove('open');
+        t.querySelector('.tab-btn').setAttribute('aria-expanded','false');
+      });
+      if(!wasOpen){
+        tab.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+</script>
+</body>
+</html>
